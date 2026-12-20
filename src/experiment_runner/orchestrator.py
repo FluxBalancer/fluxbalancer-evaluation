@@ -12,14 +12,14 @@ from src.experiment_runner.workload_plan import build_workload_plan
 
 async def clear_system(delay: float | None = None):
     async with aiohttp.ClientSession() as s:
-        async with s.post(f"{system_config.base_url}/clear") as resp:
+        async with s.post(f"{system_config.base_url}/clear"):
             pass
 
     await asyncio.sleep(delay or system_config.clear_delay_s)
 
 
 async def run_single(
-        balancer, replication=None, adaptive=False, seed: int = 12345
+    balancer, replication=None, adaptive=False, seed: int = 12345
 ) -> ExperimentRun:
     headers = {
         "X-Balancer-Strategy": balancer,
@@ -44,9 +44,9 @@ async def run_single(
     )
 
     async with HTTPClient(
-            base_url=system_config.base_url,
-            headers=headers,
-            timeout=system_config.timeout_s,
+        base_url=system_config.base_url,
+        headers=headers,
+        timeout=system_config.timeout_s,
     ) as client:
         await run_warmup(client, warmup_plan, workload_config, deadline_config)
         reqs = await run_load(client, measure_plan, workload_config, deadline_config)

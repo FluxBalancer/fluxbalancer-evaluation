@@ -38,9 +38,9 @@ def exp_delay_from_rng(rng: random.Random, mean: float) -> float:
 
 
 def build_workload_plan(
-        total_requests: int,
-        mean_interarrival_s: float,
-        seed: int,
+    total_requests: int,
+    mean_interarrival_s: float,
+    seed: int,
 ) -> list[PlannedRequest]:
     rng = random.Random(seed)
     plan: list[PlannedRequest] = []

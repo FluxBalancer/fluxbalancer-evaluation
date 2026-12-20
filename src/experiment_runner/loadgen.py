@@ -7,10 +7,10 @@ from src.experiment_runner.workload_plan import PlannedRequest
 
 
 async def run_load(
-        client: HTTPClient,
-        plan: list[PlannedRequest],
-        config: WorkloadConfig,
-        deadline_cfg: DeadlineConfig,
+    client: HTTPClient,
+    plan: list[PlannedRequest],
+    config: WorkloadConfig,
+    deadline_cfg: DeadlineConfig,
 ) -> list[RequestRecord]:
     sem = asyncio.Semaphore(config.concurrency)
 
@@ -37,10 +37,10 @@ async def run_load(
 
 
 async def run_warmup(
-        client: HTTPClient,
-        plan: list[PlannedRequest],
-        config: WorkloadConfig,
-        deadline_cfg: DeadlineConfig,
+    client: HTTPClient,
+    plan: list[PlannedRequest],
+    config: WorkloadConfig,
+    deadline_cfg: DeadlineConfig,
 ) -> None:
     sem = asyncio.Semaphore(config.concurrency)
 

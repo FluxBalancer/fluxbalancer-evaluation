@@ -29,10 +29,10 @@ class HTTPClient:
         await asyncio.sleep(0)
 
     async def request(
-            self, req_id: str, endpoint: str, headers: dict | None = None
+        self, req_id: str, endpoint: str, headers: dict | None = None
     ) -> RequestRecord:
         url = f"{self.base_url}/{endpoint}"
-        started = utc_iso()
+        utc_iso()
         t0 = time.perf_counter()
 
         status = 0
@@ -90,7 +90,7 @@ class HTTPClient:
                 "sockets": sockets,
                 "winner_socket": winner,
                 "replication_error": repl_error,
-                "balancer_error": balancer_error
+                "balancer_error": balancer_error,
             },
             response={
                 "bytes": len(raw),

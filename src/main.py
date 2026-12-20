@@ -37,8 +37,8 @@ async def main():
                 await clear_system()
 
         for balancer in (
-                experiment_config.balancers_baseline
-                + experiment_config.balancers_replication
+            experiment_config.balancers_baseline
+            + experiment_config.balancers_replication
         ):
             print(f"Algorithm {balancer}")
             run = await run_single(balancer, seed=seed)
